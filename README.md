@@ -1,8 +1,11 @@
 # Geo Agent
 
-Multi-agent geospatial analytics on Google Cloud. Ask about places, traffic and street assets in plain English and see the answer on Google Maps.
+Multi-agent geospatial analytics on Google Cloud. Ask about places, traffic and street assets and see the answer on Google Maps.
 
-Built with Agent Development Kit (ADK), Gemini, BigQuery and Google Maps Platform, following the architecture of Google's [Geospatial Analytics Playground](https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud). This is an independent project, not a Google product.
+Built with Agent Development Kit (ADK), Gemini, BigQuery and Google Maps Platform, following the architecture of Google's [Geospatial Analytics Playground](https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud). 
+
+Built on Google ADK, the system uses a geo_router LLM agent that calls transfer_to_agent to hand each query to a Places, Roads or Street View sub-agent. Loads its SKILL.md instructions through SkillToolset, retrieves context from its isolated knowledge domain (local files by default, Agent Search when configured) and calls typed function tools: parameterised, cost-capped BigQuery SQL in live mode or synthetic data in demo mode, plus Gemini vision with a structured output schema for live image inspection. Results are stored as GeoJSON layers in session state, which render_map turns into a Google Maps JavaScript page, while tool calls are logged for trajectory evaluation and can be traced in Cloud Trace through OpenTelemetry.
+
 
 ## Contents
 
@@ -226,6 +229,21 @@ evals/              eval set, criteria, trajectory scorer
 tests/              offline tests
 scripts/            demo, retrieval setup, deploy
 notebooks/          Colab Enterprise notebook
-docs/index.html     demo map page
-cloudbuild.yaml     CI
 ```
+
+
+## 13. Scaling the Multi-Agent Architecture to Million Users
+
+To scale this geospatial multi-agent system to a million users, Need to adopt a user-centric, distributed, cost-efficient and reliability-first architecture.
+1. Capacity Planning: Design for 500,000 daily queries, approximately 60 peak QPS and 350 LLM invocations per second, assuming 10% daily active users.
+2. Distributed Architecture: Deploy stateless agent microservices on Cloud Run with global load balancing, horizontal autoscaling and regional redundancy.
+3. Agent Orchestration: Leverage Vertex AI Agent Engine for managed execution, persistent sessions and independent scaling of specialist agents.
+4. Intelligent Routing: Implement deterministic routing for frequent queries and Gemini-based semantic routing for complex geospatial reasoning.
+5. Computational Efficiency: Utilize Memorystore, semantic caching and precomputed BigQuery materialized views to minimize redundant inference and database operations, subject to data licensing.
+6. Geospatial Optimization: Implement spatial partitioning, S2 indexing, vector tiles and incremental GeoJSON rendering for efficient geospatial processing.
+7. Asynchronous Processing: Integrate Pub/Sub and Cloud Tasks to decouple computationally expensive spatial analytics and multimodal workloads.
+8. Reliability Engineering: Establish SLOs for P95 latency, 99.99% availability targets, fault isolation, circuit breakers and graceful degradation.
+9. Security and Governance: Enforce IAM, tenant isolation, API quotas, Responsible AI evaluation, OpenTelemetry tracing and cost-per-query monitoring.
+10. Design Thinking: Validate user journeys through progressive experimentation, A/B testing and phased scaling from 100 to one million users, continuously optimizing accuracy, latency, adoption and unit economics.
+
+
