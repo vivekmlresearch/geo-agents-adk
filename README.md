@@ -162,6 +162,9 @@ Map only, with no cloud account: run `python scripts/demo.py`, then open `docs/i
 
 ### Live mode
 
+<img width="1912" height="957" alt="image" src="https://github.com/user-attachments/assets/f5930d91-e1a0-43f0-bd25-2e2c8c20d8aa" />
+
+
 1. Get access to the three datasets and subscribe in BigQuery sharing (Analytics Hub).
 2. Register road routes with the Roads Selection API. Only registered routes have data.
 3. In `.env`, set the dataset names and `GEO_AGENT_DEMO=0`, then copy it to `geo_agent/.env`.
@@ -169,6 +172,9 @@ Map only, with no cloud account: run `python scripts/demo.py`, then open `docs/i
 5. Place density uses CARTO's BigQuery H3 functions (`carto-os.carto`).
 
 Optional retrieval: `BUCKET=my-bucket scripts/setup_rag.sh`.
+
+<img width="1852" height="322" alt="image" src="https://github.com/user-attachments/assets/0a14bffb-32b6-4ab8-9f4e-465104c401e4" />
+
 
 ## 9. Evaluation and tracing
 
