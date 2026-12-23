@@ -201,6 +201,9 @@ adk eval geo_agent evals/geo.evalset.json --config_file_path=evals/test_config.j
 
 For GitHub Pages, publish the `/docs` folder and restrict the Maps key to your Pages domain.
 
+<img width="887" height="276" alt="image" src="https://github.com/user-attachments/assets/d4273693-d028-47ab-9f9d-97406d65e3bc" />
+
+
 ## 11. Safety, cost and limits
 
 - SQL comes from fixed templates with bound parameters. The model cannot write SQL.
