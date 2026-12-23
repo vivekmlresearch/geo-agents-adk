@@ -1,0 +1,222 @@
+# Geo Agent
+
+Multi-agent geospatial analytics on Google Cloud. Ask about places, traffic and street assets in plain English and see the answer on Google Maps.
+
+Built with Agent Development Kit (ADK), Gemini, BigQuery and Google Maps Platform, following the architecture of Google's [Geospatial Analytics Playground](https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud). This is an independent project, not a Google product.
+
+## Contents
+
+1. [Project status](#1-project-status)
+2. [Functional overview](#2-functional-overview)
+3. [Example questions](#3-example-questions)
+4. [Geospatial concepts](#4-geospatial-concepts)
+5. [Architecture](#5-architecture)
+6. [How the agents work](#6-how-the-agents-work)
+7. [Data and queries](#7-data-and-queries)
+8. [Setup](#8-setup)
+9. [Evaluation and tracing](#9-evaluation-and-tracing)
+10. [Deployment](#10-deployment)
+11. [Safety, cost and limits](#11-safety-cost-and-limits)
+12. [Repository layout](#12-repository-layout)
+
+## 1. Project status
+
+| Part | Status |
+|---|---|
+| Tools, SQL construction, map rendering, skill files, eval set | Covered by offline tests in demo mode |
+| ADK agents, `adk eval`, Colab notebook, Cloud Build, deployment | Written, not yet run |
+| Live BigQuery queries, Agent Search, Gemini vision | Written, not yet run against real data |
+
+Demo mode returns **synthetic data**. It is not real Google Maps data and no photo is inspected.
+
+## 2. Functional overview
+
+| Use case | Who it helps | Output |
+|---|---|---|
+| Place density | Retail and site planning | Where a type of business is concentrated |
+| Road performance | Traffic and logistics teams | Which monitored corridors are slow or unreliable |
+| Street asset audit | Infrastructure and field teams | Visible condition of poles and road signs, to prioritise site visits |
+
+Flow of one request:
+
+1. You ask a question.
+2. The router picks the specialist for that dataset.
+3. The specialist loads a skill, searches its own knowledge and queries data.
+4. It draws the result on a map and explains it.
+
+## 3. Example questions
+
+| Ask | What it does | On the map |
+|---|---|---|
+| "Where are restaurants densest in central London?" | Counts places per H3 cell | Hexagons, darker where there are more |
+| "Show cafe density around Shoreditch on a map." | Same, for cafes | Hexagons |
+| "What are the worst bottlenecks near Westminster at peak hours?" | Ranks monitored roads by TTI | Green, amber and red roads |
+| "Which roads near Canary Wharf are the most unpredictable?" | Ranks monitored roads by LOTTR | Green, amber and red roads |
+| "Audit 3 road signs for legibility in central London." | Finds signs, then Gemini checks each photo | Pins with findings |
+| "Check 2 utility poles in San Francisco for leaning." | Finds poles, then Gemini checks each photo | Pins with findings |
+
+Supported areas: `central_london`, `westminster`, `canary_wharf`, `shoreditch`, `manhattan_midtown`, `san_francisco`. Coverage in live mode depends on your dataset subscriptions, so set the country dataset that matches the area.
+
+## 4. Geospatial concepts
+
+| Term | Meaning |
+|---|---|
+| Latitude, longitude | Position on Earth. BigQuery and GeoJSON take longitude first |
+| GEOGRAPHY | BigQuery type for points, lines and polygons on the globe |
+| `ST_DWITHIN` | True when two shapes are within a given number of metres |
+| GeoJSON | JSON format used to pass shapes to the map |
+| H3 | Grid of hexagonal cells. A higher resolution means smaller cells (this project allows 7 to 10, default 9) |
+| Choropleth | Areas shaded by value |
+| Polyline | A line through ordered points, used for road corridors |
+
+Road metrics:
+
+| Metric | Formula | Meaning | Green / amber / red |
+|---|---|---|---|
+| TTI | travel time / free-flow time | Congestion. 1.3 means 30% slower | below 1.15 / below 1.4 / 1.4 and above |
+| LOTTR | 80th percentile time / median time | Unreliability | below 1.25 / below 1.5 / 1.5 and above |
+| Delay | travel time - free-flow time | Extra seconds per trip | below 60 / below 180 / 180 and above |
+
+## 5. Architecture
+
+```mermaid
+flowchart TD
+  U[User: adk web or Colab Enterprise] --> R[geo_router]
+  R --> P[places_agent]
+  R --> T[roads_agent]
+  R --> I[imagery_agent]
+  P --> BQ[(BigQuery)]
+  T --> BQ
+  I --> BQ
+  I --> GCS[(Cloud Storage images)]
+  GCS --> V[Gemini vision]
+  P & T & I --> K[Skills and domain knowledge]
+  P & T & I --> M[Google Maps layers]
+```
+
+| Layer | Technology |
+|---|---|
+| Orchestration | ADK, router with three sub-agents |
+| Model | Gemini (`GEMINI_MODEL`, default `gemini-flash-latest`) |
+| Data | BigQuery with Google Maps Platform Geospatial Analytics datasets |
+| Retrieval | Agent Search, one data store per domain, with a local fallback |
+| Visualisation | Maps JavaScript API |
+| Observability | OpenTelemetry to Cloud Trace, plus a local JSONL log |
+| Delivery | Cloud Build, Agent Engine or Cloud Run |
+
+## 6. How the agents work
+
+| Agent | Skills | Tools |
+|---|---|---|
+| `geo_router` | none | Transfers to a specialist |
+| `places_agent` | `bigquery-geospatial`, `api-analyticshub` | `search_places_knowledge`, `places_density`, `render_map` |
+| `roads_agent` | `rmi-traffic-metrics-grounding`, `rmi-geospatial-resolver`, `rmi-dataviz` | `search_roads_knowledge`, `road_congestion`, `render_map` |
+| `imagery_agent` | `analyze-utility-pole`, `vegetation-encroachment`, `surface-material-detection` | `search_imagery_knowledge`, `find_assets`, `inspect_asset`, `render_map` |
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant R as geo_router
+  participant A as Specialist
+  participant D as BigQuery
+  U->>R: Question
+  R->>A: transfer_to_agent
+  A->>A: load skill, search knowledge
+  A->>D: parameterised query
+  D-->>A: rows
+  A->>A: store map layer, render_map
+  A-->>U: answer and map
+```
+
+- **Skills** are `SKILL.md` files loaded on demand, so instructions stay short.
+- **Knowledge** is separated by domain, so the roads agent does not read places notes.
+- **Map layers** are kept in session state, one key per layer, then combined by `render_map`.
+- **Errors** are returned to the model as readable messages so it can correct the call.
+
+## 7. Data and queries
+
+| Dataset | Table queried | Query behaviour |
+|---|---|---|
+| Places Insights | `places` | Uses `WITH AGGREGATION_THRESHOLD`, so small cells are hidden, not zero |
+| Roads Management Insights | `historical_travel_time` | Groups by route. Default: peak hours, last 28 days |
+| Street View Insights | `cropped_observations_latest` | Filters by asset type and distance. At most 20 results |
+
+Image inspection tasks: `pole_audit`, `sign_legibility`, `vegetation`, `surface_material`. Each returns structured fields: material, condition, severity, observations and confidence.
+
+## 8. Setup
+
+### Demo mode
+
+Needs Gemini access, but no dataset subscription.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env            # set your project id
+cp .env geo_agent/.env
+gcloud auth application-default login
+adk web .                       # choose geo_agent
+```
+
+Map only, with no cloud account: run `python scripts/demo.py`, then open `docs/index.html?key=YOUR_MAPS_KEY`.
+
+### Live mode
+
+1. Get access to the three datasets and subscribe in BigQuery sharing (Analytics Hub).
+2. Register road routes with the Roads Selection API. Only registered routes have data.
+3. In `.env`, set the dataset names and `GEO_AGENT_DEMO=0`, then copy it to `geo_agent/.env`.
+4. Grant BigQuery Job User, BigQuery Data Viewer, Vertex AI User, Discovery Engine Viewer and Storage Object Viewer.
+5. Place density uses CARTO's BigQuery H3 functions (`carto-os.carto`).
+
+Optional retrieval: `BUCKET=my-bucket scripts/setup_rag.sh`.
+
+## 9. Evaluation and tracing
+
+```bash
+pytest -q tests
+pip install "google-adk[eval]"
+adk eval geo_agent evals/geo.evalset.json --config_file_path=evals/test_config.json --print_detailed_results
+```
+
+| Criterion | Checks |
+|---|---|
+| `tool_trajectory_avg_score` (in order, arguments ignored) | Right specialist, then knowledge search, query and map |
+| `hallucinations_v1` | Claims are supported by tool results |
+| `rubric_based_final_response_quality_v1` | Grounded figures, demo disclosure, metric named |
+
+- Tool calls are logged to `outputs/trajectories.jsonl`.
+- Score a logged run (delete the log first): `python evals/score_trajectories.py outputs/trajectories.jsonl roads_bottleneck`
+- Cloud Trace: `adk web --otel_to_cloud .`
+- CI: `gcloud builds submit --config cloudbuild.yaml`
+
+## 10. Deployment
+
+`scripts/deploy.sh agent_engine` or `scripts/deploy.sh cloud_run`. Deployment reads `geo_agent/.env` and `geo_agent/requirements.txt`. Keep Cloud Run private unless you add authentication.
+
+For GitHub Pages, publish the `/docs` folder and restrict the Maps key to your Pages domain.
+
+## 11. Safety, cost and limits
+
+- SQL comes from fixed templates with bound parameters. The model cannot write SQL.
+- Every query has a `maximum_bytes_billed` cap.
+- No key is committed. A map generated with `GOOGLE_MAPS_API_KEY` set contains the key, so do not share that file.
+- Vision output describes visible condition only. It is not an engineering inspection.
+- Areas are a fixed list. Full-frame, panoramic and LiDAR tables are not queried yet.
+
+## 12. Repository layout
+
+```text
+geo_agent/
+  agent.py          router and specialists
+  tools/            places, roads, imagery, mapping, retrieval, BigQuery
+  skills/           SKILL.md files
+  knowledge/        per-domain notes
+  callbacks.py      tool log and error handling
+  config.py         environment settings
+evals/              eval set, criteria, trajectory scorer
+tests/              offline tests
+scripts/            demo, retrieval setup, deploy
+notebooks/          Colab Enterprise notebook
+docs/index.html     demo map page
+cloudbuild.yaml     CI
+```
