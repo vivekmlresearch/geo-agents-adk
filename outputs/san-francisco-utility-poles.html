@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geo Agent map</title>
+<style>
+html,body,#map{height:100%;margin:0;font-family:Roboto,Arial,sans-serif}
+#panel{position:absolute;z-index:2;top:10px;left:10px;max-width:80vw;background:#fff;color:#202124;padding:10px 12px;border-radius:8px;box-shadow:0 2px 8px #0004;font-size:14px}
+#panel label{display:block;margin-top:4px}#warn{color:#b3261e;font-size:12px}
+</style></head><body>
+<div id="panel"><b id="title"></b><div id="warn"></div><div id="toggles"></div></div>
+<div id="map">Enter a Google Maps JavaScript API key to load the map (?key=YOUR_KEY).</div>
+<script>
+const DATA = {"title": "San Francisco Utility Poles", "layers": {"imagery": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.41560631801028, 37.785525577495086]}, "properties": {"label": "demo-obs-000", "link": null, "image": null, "observation_id": "demo-obs-000"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.40859149375335, 37.78502058979854]}, "properties": {"label": "demo-obs-001", "link": null, "image": null, "observation_id": "demo-obs-001"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.40847713316782, 37.776381049534166]}, "properties": {"label": "demo-obs-002", "link": null, "image": null, "observation_id": "demo-obs-002"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.42139577210483, 37.77587191459206]}, "properties": {"label": "demo-obs-003", "link": null, "image": null, "observation_id": "demo-obs-003"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.41657708765536, 37.77586852230452]}, "properties": {"label": "demo-obs-004", "link": null, "image": null, "observation_id": "demo-obs-004"}}]}, "key": "", "demo": true};
+document.getElementById('title').textContent = DATA.title;
+if (DATA.demo) document.getElementById('warn').textContent = 'Synthetic demo data, not real Google Maps data';
+function init() {
+  const map = new google.maps.Map(document.getElementById('map'), {zoom: 14, center: {lat: 51.5155, lng: -0.0922}, mapTypeControl: false});
+  const bounds = new google.maps.LatLngBounds(), info = new google.maps.InfoWindow();
+  for (const [name, features] of Object.entries(DATA.layers)) {
+    const layer = new google.maps.Data({map});
+    layer.addGeoJson({type: 'FeatureCollection', features});
+    layer.setStyle(f => ({
+      fillColor: '#1a73e8', fillOpacity: 0.1 + 0.6 * (f.getProperty('intensity') || 0),
+      strokeColor: f.getProperty('color') || '#1a73e8',
+      strokeWeight: f.getProperty('color') ? 6 : 1}));
+    layer.forEach(f => f.getGeometry().forEachLatLng(p => bounds.extend(p)));
+    layer.addListener('click', e => {
+      const box = document.createElement('div');
+      box.textContent = e.feature.getProperty('label');
+      const image = e.feature.getProperty('image');
+      if (image) { const img = new Image(); img.src = image; img.style.cssText = 'display:block;max-width:220px'; box.append(img); }
+      const link = e.feature.getProperty('link');
+      if (link && link.startsWith('https://')) { const a = document.createElement('a'); a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open in Google Maps'; a.style.display = 'block'; box.append(a); }
+      info.setContent(box); info.setPosition(e.latLng); info.open(map);
+    });
+    const label = document.createElement('label'), box = document.createElement('input');
+    box.type = 'checkbox'; box.checked = true; box.onchange = () => layer.setMap(box.checked ? map : null);
+    label.append(box, ' ' + name); document.getElementById('toggles').append(label);
+  }
+  if (!bounds.isEmpty()) map.fitBounds(bounds);
+}
+const key = DATA.key || new URLSearchParams(location.search).get('key') || prompt('Google Maps JavaScript API key');
+if (key) { const s = document.createElement('script'); s.src = 'https://maps.googleapis.com/maps/api/js?callback=init&key=' + encodeURIComponent(key); document.head.append(s); }
+</script></body></html>

@@ -1,0 +1,14 @@
+{"ts": 1798051584.6468205, "invocation_id": "e-23ab1c5b-f9fc-4f13-930f-7c54747d402f", "agent": "geo_router", "tool": "transfer_to_agent", "args": {"agent_name": "places_agent"}, "status": null}
+{"ts": 1798051657.0865242, "invocation_id": "e-23ab1c5b-f9fc-4f13-930f-7c54747d402f", "agent": "places_agent", "tool": "list_skills", "args": {}, "status": null}
+{"ts": 1798051812.336887, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "places_agent", "tool": "transfer_to_agent", "args": {"agent_name": "geo_router"}, "status": null}
+{"ts": 1798051915.736724, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "geo_router", "tool": "transfer_to_agent", "args": {"agent_name": "imagery_agent"}, "status": null}
+{"ts": 1798051970.430089, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "imagery_agent", "tool": "list_skills", "args": {}, "status": null}
+{"ts": 1798051980.461407, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "imagery_agent", "tool": "load_skill", "args": {"skill_name": "analyze-utility-pole"}, "status": null}
+{"ts": 1798051982.0016813, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "imagery_agent", "tool": "search_imagery_knowledge", "args": {"query": "utility pole audit San Francisco"}, "status": "success"}
+{"ts": 1798051985.6852112, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "imagery_agent", "tool": "find_assets", "args": {"area": "San Francisco", "asset_type": "utility_pole", "limit": 5}, "status": "success"}
+{"ts": 1798051989.6855922, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "imagery_agent", "tool": "inspect_asset", "args": {"observation_id": "demo-obs-000", "task": "pole_audit"}, "status": "success"}
+{"ts": 1798051989.6955147, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "imagery_agent", "tool": "inspect_asset", "args": {"observation_id": "demo-obs-001", "task": "pole_audit"}, "status": "success"}
+{"ts": 1798051989.7055378, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "imagery_agent", "tool": "inspect_asset", "args": {"observation_id": "demo-obs-002", "task": "pole_audit"}, "status": "success"}
+{"ts": 1798051989.716446, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "imagery_agent", "tool": "inspect_asset", "args": {"observation_id": "demo-obs-003", "task": "pole_audit"}, "status": "success"}
+{"ts": 1798051989.729996, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "imagery_agent", "tool": "inspect_asset", "args": {"observation_id": "demo-obs-004", "task": "pole_audit"}, "status": "success"}
+{"ts": 1798051992.1140745, "invocation_id": "e-3dd65945-c076-47a9-bc27-0b1f858f06ca", "agent": "imagery_agent", "tool": "render_map", "args": {"title": "San Francisco Utility Poles"}, "status": "success"}

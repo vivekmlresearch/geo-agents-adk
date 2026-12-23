@@ -1,0 +1,241 @@
+{
+  "eval_set_id": "geo_agent_core",
+  "eval_cases": [
+    {
+      "eval_id": "places_density",
+      "conversation": [
+        {
+          "invocation_id": "places_density",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Where are restaurants densest in central London?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "places_agent"
+                }
+              },
+              {
+                "name": "search_places_knowledge",
+                "args": {}
+              },
+              {
+                "name": "places_density",
+                "args": {}
+              },
+              {
+                "name": "render_map",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "places_cafes",
+      "conversation": [
+        {
+          "invocation_id": "places_cafes",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Show cafe density around Shoreditch on a map."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "places_agent"
+                }
+              },
+              {
+                "name": "search_places_knowledge",
+                "args": {}
+              },
+              {
+                "name": "places_density",
+                "args": {}
+              },
+              {
+                "name": "render_map",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "roads_bottleneck",
+      "conversation": [
+        {
+          "invocation_id": "roads_bottleneck",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "What are the worst bottlenecks near Westminster at peak hours?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "roads_agent"
+                }
+              },
+              {
+                "name": "search_roads_knowledge",
+                "args": {}
+              },
+              {
+                "name": "road_congestion",
+                "args": {}
+              },
+              {
+                "name": "render_map",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "roads_reliability",
+      "conversation": [
+        {
+          "invocation_id": "roads_reliability",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Which roads near Canary Wharf are the most unpredictable?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "roads_agent"
+                }
+              },
+              {
+                "name": "search_roads_knowledge",
+                "args": {}
+              },
+              {
+                "name": "road_congestion",
+                "args": {}
+              },
+              {
+                "name": "render_map",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "imagery_signs",
+      "conversation": [
+        {
+          "invocation_id": "imagery_signs",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Audit 3 road signs for legibility in central London."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "imagery_agent"
+                }
+              },
+              {
+                "name": "search_imagery_knowledge",
+                "args": {}
+              },
+              {
+                "name": "find_assets",
+                "args": {}
+              },
+              {
+                "name": "inspect_asset",
+                "args": {}
+              },
+              {
+                "name": "render_map",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "imagery_poles",
+      "conversation": [
+        {
+          "invocation_id": "imagery_poles",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Check 2 utility poles in San Francisco for leaning."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "imagery_agent"
+                }
+              },
+              {
+                "name": "search_imagery_knowledge",
+                "args": {}
+              },
+              {
+                "name": "find_assets",
+                "args": {}
+              },
+              {
+                "name": "inspect_asset",
+                "args": {}
+              },
+              {
+                "name": "render_map",
+                "args": {}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
