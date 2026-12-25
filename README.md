@@ -3,7 +3,7 @@
 
 ## 0. Product Management
 
-## A. Product Vision and Merchant Value: Product Vision — AI-Powered Merchant Discovery and Growth
+## A. Product Vision and Merchant Value: AI-Powered Merchant Discovery and Growth
 
 **Product objective:** Transform geospatial intelligence into trusted, actionable recommendations that help small and medium-sized businesses improve consumer discovery.
 
@@ -20,7 +20,7 @@
 **Product principle:** Optimize measurable consumer and merchant value rather than AI feature usage alone.
 
 
-## B. Two-Sided Marketplace Experimentation: Product Experimentation — Merchant Growth vs. Consumer Trust
+## B. Two-Sided Marketplace: Product Experimentation — Merchant Growth vs. Consumer Trust
 
 **Hypothesis:** Providing actionable, grounded merchant recommendations improves merchant participation and qualified discovery without reducing consumer relevance.
 
@@ -40,7 +40,7 @@
 
 
 
-## C. AI-Powered Merchant Insights and Guided Actions: Merchant Insights — From Geospatial Data to Guided Actions
+## C. AI-Powered Merchant Insights: From Geospatial Data to Guided Actions
 
 **Illustrative scenario:** An independent café wants to understand opportunities to improve local consumer discovery.
 
@@ -79,7 +79,7 @@
 **Launch criteria:** Define statistical power, minimum detectable effects, guardrail thresholds and acceptable inference costs before each experiment.
 
 
-## E. SPM Product Roadmap: Product Roadmap — Merchant Intelligence Extension
+## E. SPM Product Roadmap: Merchant Intelligence Extension
 
 | Phase | Objective | Deliverable |
 |---|---|---|
