@@ -7,6 +7,25 @@ Built with Agent Development Kit (ADK), Gemini, BigQuery and Google Maps Platfor
 Built on Google ADK, the system uses a geo_router LLM agent that calls transfer_to_agent to hand each query to a Places, Roads or Street View sub-agent. Loads its SKILL.md instructions through SkillToolset, retrieves context from its isolated knowledge domain (local files by default, Agent Search when configured) and calls typed function tools: parameterised, cost-capped BigQuery SQL in live mode or synthetic data in demo mode, plus Gemini vision with a structured output schema for live image inspection. Results are stored as GeoJSON layers in session state, which render_map turns into a Google Maps JavaScript page, while tool calls are logged for trajectory evaluation and can be traced in Cloud Trace through OpenTelemetry.
 
 
+**Few Business/Product Questions:-**
+
+**Existing Scinario's:-** Fragmented merchant intelligence, limited adoption of existing merchant tools, insufficient personalization, inaccurate AI-generated recommendations and difficulty establishing causal relationships between product interventions and merchant growth. Organizationally, engineering, ML, UX, operations and policy teams might have 0inconsistent success metrics, which needs further standarization.
+
+Existing tools driven by strategic AI transformation, product innovation and merchant ecosystem expansion. Existing Geo Maps already serves more than a billion monthly users, creating a significant opportunity to improve consumer discovery and generate greater business value for small and medium-sized businesses (SMBs). The objective is to transform merchant interactions from passive business listings into intelligent, business experiences through AI-powered recommendations. Need to connect consumer behaviour, merchant economics, geospatial intelligence and generative AI. Independent product judgment, strong executive communication, commercial intuition, technical credibility and the ability to influence teams without direct organizational authorit
+
+As commercial perspective required to transform geo merchant data into trustworthy, actionable products that create measurable value for merchants and consumers. Differentiation is the ability to connect merchant economics, geospatial intelligence, enterprise AI and commercial strategy within a single product vision.
+
+1. First, describe a product for which independently owned customer discovery, product strategy, prioritization, launch and post-launch success metrics. What measurable business value did it generate? 
+
+2. Second, how would design an experiment to increase SMB discovery on Geo Maps without reducing consumer satisfaction or unfairly redistributing traffic from other merchants? 
+
+3. Third, suppose AI generated merchant recommendations achieve 95% factual accuracy but only 3% merchant action conversion. How would you determine whether the underlying problem is model quality, product design, merchant economics or recommendation relevance, and what would you prioritize?
+
+
+**Success Criteria:**
+
+The five proposed KPIs are incremental qualified consumer-to-merchant interactions attributable to product improvements; merchant activation and 90-day retention for AI-powered tools; merchant recommendation-to-action conversion rate; AI insight accuracy, groundedness and actionability; and consumer trust measured through discovery satisfaction, misleading recommendation rates and negative feedback. These metrics should be evaluated through controlled experiments, segmented merchant cohorts and longitudinal analysis. Success should be defined by incremental business outcomes rather than simply increasing AI usage, feature releases or merchant impressions. Actual numerical targets would need to setup a baselines.
+
 ## Contents
 
 1. [Project status](#1-project-status)
