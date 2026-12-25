@@ -247,3 +247,10 @@ To scale this geospatial multi-agent system to a million users, Need to adopt a 
 10. Design Thinking: Validate user journeys through progressive experimentation, A/B testing and phased scaling from 100 to one million users, continuously optimizing accuracy, latency, adoption and unit economics.
 
 
+## 14. License
+
+Copyright (c) 2026 vivekmlresearch. This project is released under the MIT License.
+
+The license covers the code and documentation in this repository only. Any services used, models, datasets may return remain subject to their own terms.
+
+
