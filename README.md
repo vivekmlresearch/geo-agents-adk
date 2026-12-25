@@ -1,7 +1,7 @@
 # Geo Agent
 
 
-## Product Management
+## 0. Product Management
 
 ## A. Product Vision and Merchant Value: Product Vision — AI-Powered Merchant Discovery and Growth
 
@@ -95,7 +95,7 @@
 **Strategic trade-off:** Prioritize high-confidence, low-friction merchant actions over sophisticated AI features that cannot demonstrate measurable customer impact.
 
 
-# Technical
+# 1. Technical
 
 
 Multi-agent geospatial analytics on Google Cloud. Ask about places, traffic and street assets and see the answer on Google Maps.
