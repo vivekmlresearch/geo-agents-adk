@@ -1,5 +1,103 @@
 # Geo Agent
 
+
+## Product Management
+
+## A. Product Vision and Merchant Value: Product Vision — AI-Powered Merchant Discovery and Growth
+
+**Product objective:** Transform geospatial intelligence into trusted, actionable recommendations that help small and medium-sized businesses improve consumer discovery.
+
+**Customer problem:** Merchants may lack the analytical capabilities to understand local competition, listing quality, consumer discovery patterns and opportunities to improve their digital presence.
+
+**Proposed solution:** Extend the existing Places Agent to combine aggregated geospatial intelligence, eligible merchant attributes and AI-driven recommendations into guided workflows.
+
+**Consumer value:** Relevant, accurate and useful local business discovery.
+
+**Merchant value:** Better visibility into discovery opportunities and specific actions to improve business information and customer engagement.
+
+**North-star metric:** Incremental qualified consumer-to-merchant interactions per eligible active merchant, supported by controlled experimentation.
+
+**Product principle:** Optimize measurable consumer and merchant value rather than AI feature usage alone.
+
+
+## B. Two-Sided Marketplace Experimentation: Product Experimentation — Merchant Growth vs. Consumer Trust
+
+**Hypothesis:** Providing actionable, grounded merchant recommendations improves merchant participation and qualified discovery without reducing consumer relevance.
+
+**Control group:** Merchants receive the existing analytics experience.
+
+**Treatment group:** Merchants receive AI-generated insights and prioritized recommended actions.
+
+**Primary metric:** Incremental qualified consumer-to-merchant interactions.
+
+**Secondary metrics:** Merchant activation, recommendation adoption, action completion and 90-day retention.
+
+**Consumer guardrails:** Discovery relevance, misleading information reports, negative feedback and user satisfaction.
+
+**Experiment design:** Randomized controlled trials where feasible, with geographic clustering or marketplace-level experimentation to account for traffic displacement and interference between merchants.
+
+**Decision framework:** Scale only when incremental merchant value is statistically supported and predefined consumer trust guardrails are satisfied.
+
+
+
+## C. AI-Powered Merchant Insights and Guided Actions: Merchant Insights — From Geospatial Data to Guided Actions
+
+**Illustrative scenario:** An independent café wants to understand opportunities to improve local consumer discovery.
+
+**Step 1 — Discover:** Analyse permitted, aggregated place-density and geographic context.
+
+**Step 2 — Diagnose:** Identify potential discovery limitations using eligible merchant data, such as missing business attributes or incomplete information.
+
+**Step 3 — Recommend:** Generate grounded suggestions, including improving listing completeness or updating inaccurate business attributes.
+
+**Step 4 — Explain:** Present supporting evidence, confidence levels, limitations and expected outcomes without claiming unsupported demand forecasts.
+
+**Step 5 — Act:** Allow the merchant to accept, reject or complete each suggested action through an appropriate workflow.
+
+**Step 6 — Evaluate:** Measure action adoption, incremental qualified discovery, merchant retention and consumer trust.
+
+**Design principle:** Every AI recommendation must be explainable, actionable, measurable and reversible where applicable.
+
+
+## D. Product KPI Tree: Product Metrics — Merchant Value Measurement
+
+**North-star metric:** Incremental qualified consumer-to-merchant interactions per eligible active merchant.
+
+| Dimension | Product KPI |
+|---|---|
+| Discovery | Incremental qualified merchant discovery |
+| Activation | Percentage of eligible merchants completing onboarding |
+| Engagement | Weekly active merchants using insights |
+| Actionability | Recommended-action completion rate |
+| Retention | 30/90-day merchant retention |
+| Consumer trust | Relevant discovery satisfaction and misinformation reports |
+| AI quality | Groundedness, recommendation usefulness and factual accuracy |
+| Economics | Cost per accepted action and incremental qualified interaction |
+
+**Measurement principles:** Establish clear baselines, distinguish correlation from causality, segment by merchant size and location, and monitor unintended marketplace redistribution effects.
+
+**Launch criteria:** Define statistical power, minimum detectable effects, guardrail thresholds and acceptable inference costs before each experiment.
+
+
+## E. SPM Product Roadmap: Product Roadmap — Merchant Intelligence Extension
+
+| Phase | Objective | Deliverable |
+|---|---|---|
+| Discovery | Validate merchant pain points | Interviews, personas, opportunity assessment |
+| MVP | Generate evidence-grounded merchant insights | Prototype using existing Places Agent |
+| Guided actions | Convert insights into merchant workflows | Prioritized recommendations and action tracking |
+| Experimentation | Measure incremental merchant value | Controlled experiments and KPI dashboard |
+| Expansion | Improve personalization and adoption | Cohort-specific recommendations and product iterations |
+| Scale | Optimize reliability and unit economics | Cost controls, monitoring and phased rollout |
+
+**Prioritization:** Evaluate each feature using expected consumer value, merchant impact, confidence in the evidence, engineering effort, privacy implications and inference costs.
+
+**Strategic trade-off:** Prioritize high-confidence, low-friction merchant actions over sophisticated AI features that cannot demonstrate measurable customer impact.
+
+
+# Technical
+
+
 Multi-agent geospatial analytics on Google Cloud. Ask about places, traffic and street assets and see the answer on Google Maps.
 
 Built with Agent Development Kit (ADK), Gemini, BigQuery and Google Maps Platform, following the architecture of Google's [Geospatial Analytics Playground](https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud). 
@@ -250,6 +348,7 @@ scripts/            demo, retrieval setup, deploy
 notebooks/          Colab Enterprise notebook
 ```
 
+# Design Thinking
 
 ## 13. Scaling the Multi-Agent Architecture to Million Users
 
