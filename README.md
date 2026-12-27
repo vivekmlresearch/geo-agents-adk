@@ -17,7 +17,7 @@
 
 **North-star metric:** Incremental qualified consumer-to-merchant interactions per eligible active merchant, supported by controlled experimentation.
 
-**Product principle:** Optimize measurable consumer and merchant value rather than AI feature usage alone.
+**Product principle:** Optimize measurable consumer and merchant value rather than AI feature usage alone..
 
 
 ## B. Two-Sided Marketplace: Product Experimentation — Merchant Growth vs. Consumer Trust
